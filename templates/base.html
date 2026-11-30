@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('home') }}">PORT<span>FOLIO</span><small>CREATIVE JOURNAL</small></a>
+    <div class="side-label">NAVIGATION</div>
+    <nav>
+      {% for endpoint, label in [('home','Home'),('profile_page','Profile'),('about_page','About'),('skills_page','Skills'),('projects_page','Projects'),('experience_page','Experience'),('contact_page','Contact')] %}
+      <a class="{{ 'active' if active == label|lower else '' }}" href="{{ url_for(endpoint) }}"><i></i>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="side-bottom">
+      {% if session.get('admin_id') %}
+        <a class="admin-link" href="{{ url_for('dashboard') }}">✦ Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout ↗</a>
+      {% else %}
+        <a class="admin-link" href="{{ url_for('login') }}">✦ Admin Login</a>
+      {% endif %}
+      <small>© {{ 2026 }} — PERSONAL ARCHIVE</small>
+    </div>
+  </aside>
+ <div class="mobile-admin-link">
+  {% if session.get('admin_id') %}
+    <a href="{{ url_for('dashboard') }}">✦ Dashboard</a>
+    <a href="{{ url_for('logout') }}">Logout ↗</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">✦ Admin Login</a>
+  {% endif %}
+</div>
+  <main class="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>MADE WITH PURPOSE · CREATIVE PORTFOLIO</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body></html>
