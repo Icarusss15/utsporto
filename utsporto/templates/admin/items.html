@@ -1,0 +1,8 @@
+{% extends "admin/base_admin.html" %}{% block admin_content %}
+<div class="admin-columns"><form class="form-card paper" method="post" enctype="multipart/form-data"><h2>Add / Edit {{ label }}</h2>
+<label>ID (isi untuk edit, kosong untuk tambah)<input name="id" type="number" min="1"></label>
+{% for field in fields %}<label>{{ field|capitalize }}{% if field in ['description'] %}<textarea name="{{ field }}" rows="4"></textarea>{% else %}<input name="{{ field }}" {% if field in ['name','title','role'] %}required{% endif %}>{% endif %}</label>{% endfor %}
+{% if kind == 'projects' %}<label>Gambar project<input type="file" name="image" accept="image/*"></label>{% endif %}
+<button class="button">SAVE ITEM ↗</button></form>
+<div class="form-card paper"><h2>Existing {{ label }}s</h2>{% for item in items %}<div class="item-line"><div><strong>{{ item[fields[0]] }}</strong><small>ID: {{ item.id }}</small></div><form method="post" action="{{ url_for('delete_item', kind=kind, item_id=item.id) }}" onsubmit="return confirm('Hapus data ini?')"><button class="delete-button">DELETE</button></form></div>{% else %}<p class="muted">Belum ada data.</p>{% endfor %}</div></div>
+{% endblock %}

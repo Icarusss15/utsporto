@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Profile{% endblock %}{% block content %}
+<section class="page-head"><span>02 / THE PERSON</span><h1>Profile<span>.</span></h1><p>A face behind the work.</p></section>
+<div class="profile-layout paper">
+  {% if profile.photo %}<img class="profile-photo" src="{{ url_for('static', filename='uploads/' + profile.photo) }}" alt="Foto profil">{% else %}<div class="profile-photo placeholder">YOUR<br>PHOTO</div>{% endif %}
+  <div><p class="overline">NICE TO MEET YOU</p><h2>{{ profile.name }}</h2><h3>{{ profile.headline }}</h3><p>{{ profile.bio }}</p><p class="muted">⌖ {{ profile.location or 'Lokasi belum diisi' }}</p></div>
+</div>{% endblock %}

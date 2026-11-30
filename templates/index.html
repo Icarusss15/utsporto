@@ -9,8 +9,9 @@
       <a class="button" href="{{ url_for('projects_page') }}">EXPLORE MY WORK ↗</a>
     </div>
     <div class="portrait-wrap">
-      {% if profile.photo %}<img class="portrait" src="{{ url_for('static', filename='uploads/' + profile.photo) }}" alt="Foto profil">
-      {% else %}<div class="portrait placeholder">YOUR<br>PHOTO<br>HERE</div>{% endif %}
+{% if profile.photo %}
+<img class="portrait" src="{{ profile.photo }}" alt="Foto profil">
+{% else %}
       <span class="stamp">EST.<br>2026</span>
     </div>
   </div>
@@ -20,8 +21,9 @@
   <div class="section-heading"><span>01 / SELECTED WORK</span><a href="{{ url_for('projects_page') }}">ALL PROJECTS ↗</a></div>
   <div class="project-grid">
     {% for p in projects[:3] %}<a class="project-card" href="{{ url_for('project_detail', project_id=p.id) }}">
-      {% if p.image %}<img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.title }}">{% else %}<div class="project-placeholder">WORK<br>IN<br>PROGRESS</div>{% endif %}
-      <small>{{ p.category }}</small><h3>{{ p.title }}</h3></a>{% else %}
+{% if p.image %}
+<img src="{{ p.image }}" alt="{{ p.title }}">
+{% else %}
       <p class="muted">Project akan muncul di sini setelah kamu menambahkannya melalui dashboard admin.</p>{% endfor %}
   </div>
 </section>
