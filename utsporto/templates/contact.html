@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% block title %}Contact{% endblock %}{% block content %}
-<section class="page-head"><span>07 / SAY HELLO</span><h1>Contact<span>.</span></h1><p>Have a project or just want to say hi?</p></section>
-<div class="contact-panel paper"><h2>Let's make<br>something <i>meaningful.</i></h2>
-{% if profile.email %}<p>EMAIL <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>{% endif %}
-{% if profile.phone %}<p>PHONE <span>{{ profile.phone }}</span></p>{% endif %}
-{% if profile.instagram %}<p>INSTAGRAM <a href="{{ profile.instagram }}" target="_blank" rel="noopener">OPEN PROFILE ↗</a></p>{% endif %}
-{% if profile.linkedin %}<p>LINKEDIN <a href="{{ profile.linkedin }}" target="_blank" rel="noopener">OPEN PROFILE ↗</a></p>{% endif %}
-</div>{% endblock %}

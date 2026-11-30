@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block title %}Skills{% endblock %}{% block content %}
-<section class="page-head"><span>04 / WHAT I DO</span><h1>My Skills<span>.</span></h1><p>Tools, knowledge, and things I keep learning.</p></section>
-<div class="skill-list">{% for s in skills %}<div class="skill-row"><div><h3>{{ s.name }}</h3><span>{{ s.level }}</span></div><b>✳</b></div>{% else %}<p class="muted">Belum ada skill. Admin bisa menambahkannya melalui dashboard.</p>{% endfor %}</div>
-{% endblock %}

@@ -1,9 +1,0 @@
-{% extends "base.html" %}{% block content %}
-<section class="page-head"><span>PRIVATE AREA / ADMIN</span><h1>Dashboard<span>.</span></h1><p>Manage your personal portfolio.</p></section>
-<div class="admin-nav">
-<a href="{{ url_for('dashboard') }}">Overview</a><a href="{{ url_for('edit_profile') }}">Profile</a>
-<a href="{{ url_for('manage_items', kind='skills') }}">Skills</a><a href="{{ url_for('manage_items', kind='projects') }}">Projects</a>
-<a href="{{ url_for('manage_items', kind='experiences') }}">Experience</a>
-</div>
-{% block admin_content %}{% endblock %}
-{% endblock %}

@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block title %}Experience{% endblock %}{% block content %}
-<section class="page-head"><span>06 / THE JOURNEY</span><h1>Experience<span>.</span></h1><p>Places, people, and lessons along the way.</p></section>
-<div class="timeline">{% for e in experiences %}<article class="timeline-item"><span>{{ e.period }}</span><h2>{{ e.role }}</h2><h3>{{ e.organization }}</h3><p>{{ e.description }}</p></article>{% else %}<p class="muted">Pengalaman belum ditambahkan.</p>{% endfor %}</div>
-{% endblock %}
