@@ -32,18 +32,29 @@ def admin_required(fn):
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
 
-def save_image(field_name="image"):
-    file = request.files.get(field_name)
-    if not file or not file.filename:
+
+import cloudinary
+import cloudinary.uploader
+
+cloudinary.config(
+    cloud_name=os.environ.get("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.environ.get("CLOUDINARY_API_KEY"),
+    api_secret=os.environ.get("CLOUDINARY_API_SECRET"),
+    secure=True
+)
+
+def save_image():
+    file = request.files.get("photo")
+
+    if not file or file.filename == "":
         return None
-    if not allowed_file(file.filename):
-        flash("Format gambar harus PNG, JPG, WEBP, atau GIF.", "danger")
-        return None
-    import uuid
-    ext = secure_filename(file.filename).rsplit(".", 1)[1].lower()
-    filename = f"{uuid.uuid4().hex}.{ext}"
-    file.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
-    return filename
+
+    result = cloudinary.uploader.upload(
+        file,
+        folder="utsporto"
+    )
+
+    return result["secure_url"]
 
 def site_data():
     db = get_db()
@@ -136,20 +147,48 @@ def dashboard():
 
 @app.route("/admin/profile", methods=["GET", "POST"])
 @admin_required
+
 def edit_profile():
     db = get_db()
+
     if request.method == "POST":
-        old = db.execute("SELECT * FROM profile WHERE id=1").fetchone()
-        image = save_image() or old["photo"]
-        values = [request.form.get(k, "").strip() for k in
-                  ("name", "headline", "location", "email", "phone", "instagram", "linkedin", "about", "bio")]
-        db.execute("""UPDATE profile SET name=?, headline=?, location=?, email=?, phone=?,
-                   instagram=?, linkedin=?, about=?, bio=?, photo=? WHERE id=1""", (*values, image))
+        old = db.execute(
+            "SELECT * FROM profile WHERE id=1"
+        ).fetchone()
+
+        old_photo = old["photo"] if old else ""
+
+        image = save_image() or old_photo
+
+        values = [
+            request.form.get(k, "").strip()
+            for k in (
+                "name", "headline", "location", "email",
+                "phone", "instagram", "linkedin", "about", "bio"
+            )
+        ]
+
+        db.execute("""
+            UPDATE profile SET
+                name=?, headline=?, location=?, email=?,
+                phone=?, instagram=?, linkedin=?, about=?,
+                bio=?, photo=?
+            WHERE id=1
+        """, (*values, image))
+
         db.commit()
         flash("Profil berhasil diperbarui.", "success")
         return redirect(url_for("edit_profile"))
-    profile = db.execute("SELECT * FROM profile WHERE id=1").fetchone()
-    return render_template("admin/profile.html", profile=profile, active="profile")
+
+    profile = db.execute(
+        "SELECT * FROM profile WHERE id=1"
+    ).fetchone()
+
+    return render_template(
+        "admin/profile.html",
+        profile=profile,
+        active="profile"
+    )
 
 
 @app.route("/admin/<kind>", methods=["GET", "POST"])
