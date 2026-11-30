@@ -1,6 +1,37 @@
-{% extends "base.html" %}{% block title %}{{ project.title }}{% endblock %}{% block content %}
-<a class="back-link" href="{{ url_for('projects_page') }}">← BACK TO PROJECTS</a>
-<section class="page-head"><span>{{ project.category }}</span><h1>{{ project.title }}<span>.</span></h1></section>
-{% if project.image %}<img class="detail-image" src="{{ url_for('static', filename='uploads/' + project.image) }}" alt="{{ project.title }}">{% endif %}
-<article class="story paper"><p>{{ project.description }}</p>{% if project.url %}<a class="button" href="{{ project.url }}" target="_blank" rel="noopener">VISIT PROJECT ↗</a>{% endif %}</article>
+
+{% extends "base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+
+<a class="back-link" href="{{ url_for('projects_page') }}">
+  ← BACK TO PROJECTS
+</a>
+
+<section class="page-head">
+  <span>{{ project.category }}</span>
+  <h1>{{ project.title }}<span>.</span></h1>
+</section>
+
+{% if project.image %}
+  <img
+    class="detail-image"
+    src="{{ project.image }}"
+    alt="{{ project.title }}"
+  >
+{% endif %}
+
+<article class="story paper">
+  <p>{{ project.description }}</p>
+
+  {% if project.url %}
+    <a class="button"
+       href="{{ project.url }}"
+       target="_blank"
+       rel="noopener">
+      VISIT PROJECT ↗
+    </a>
+  {% endif %}
+</article>
+
 {% endblock %}
